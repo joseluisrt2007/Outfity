@@ -99,6 +99,11 @@ export default function ClosetApp() {
     localStorage.setItem('closet_user_photo', compressed);
   };
 
+  const handleRemoveUserPhoto = () => {
+    setUserPhoto(null);
+    localStorage.removeItem('closet_user_photo');
+  };
+
   const handleGenerateOutfits = async (mode: 'occasion' | 'weekly') => {
     if (wardrobe.length < 2) {
       alert('Sube al menos 2 prendas a tu guardarropa primero.');
@@ -409,10 +414,19 @@ export default function ClosetApp() {
           {userPhoto ? (
             <div className="space-y-4">
               <img src={userPhoto} alt="Usuario" className="max-h-96 mx-auto rounded-2xl border border-slate-200 object-contain" />
-              <label className="inline-flex cursor-pointer bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-medium items-center gap-2">
-                <Upload className="w-4 h-4" /> Cambiar foto
-                <input type="file" accept="image/*" onChange={handleUserPhotoUpload} className="hidden" />
-              </label>
+              <div className="flex justify-center gap-3">
+                <label className="inline-flex cursor-pointer bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-sm font-medium items-center gap-2 transition">
+                  <Upload className="w-4 h-4" /> Cambiar foto
+                  <input type="file" accept="image/*" onChange={handleUserPhotoUpload} className="hidden" />
+                </label>
+
+                <button
+                  onClick={handleRemoveUserPhoto}
+                  className="inline-flex bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-4 py-2 rounded-xl text-sm font-medium items-center gap-2 transition"
+                >
+                  <Trash2 className="w-4 h-4" /> Eliminar foto
+                </button>
+              </div>
             </div>
           ) : (
             <label className="block cursor-pointer border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-2xl p-12 transition">
