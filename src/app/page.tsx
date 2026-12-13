@@ -182,9 +182,9 @@ export default function ClosetApp() {
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 text-indigo-600">
-            <Sparkles className="w-6 h-6" /> ClosetAI
+            <Sparkles className="w-6 h-6" /> Outfity
           </h1>
-          <p className="text-sm text-slate-500">Tu guardarropa inteligente y probador virtual con Google Gemini</p>
+          <p className="text-sm text-slate-500">Tu guardarropa inteligente y probador virtual</p>
         </div>
 
         <nav className="flex bg-white p-1 rounded-xl shadow-sm border border-slate-200">
