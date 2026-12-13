@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
-  title: 'ClosetAI - Tu Guardarropa Virtual y Estilista IA',
+  title: 'Outfity - Tu Guardarropa Virtual',
   description: 'Organiza tu ropa, genera atuendos inteligentes y pruébatelos con IA.',
 };
 
