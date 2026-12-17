@@ -8,7 +8,7 @@ interface Garment {
   id: string;
   imageUrl: string;
   nombre: string;
-  categoria: 'Superior' | 'Inferior' | 'Cuerpo completo' | 'Calzado' | 'Abrigo' | 'Accesorio';
+  categoria: 'Superior' | 'Inferior' | 'Calzado' | 'Abrigo' | 'Accesorio';
   color: string;
   climas: string[];
   estaciones: string[];
@@ -22,7 +22,7 @@ interface Outfit {
   explicacion: string;
 }
 
-const CATEGORIES = ['Todas', 'Superior', 'Inferior', 'Cuerpo completo', 'Calzado', 'Abrigo', 'Accesorio'];
+const CATEGORIES = ['Todas', 'Superior', 'Inferior', 'Calzado', 'Abrigo', 'Accesorio'];
 
 export default function ClosetApp() {
   const [activeTab, setActiveTab] = useState<'wardrobe' | 'generator'>('wardrobe');
@@ -184,7 +184,7 @@ export default function ClosetApp() {
             <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
               <Shirt className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <p className="text-slate-500 font-medium">Aún no hay prendas en esta categoría</p>
-              <p className="text-xs text-slate-400 mt-1">Sube fotos de tus blusas, pantalones, vestidos, zapatos o abrigos.</p>
+              <p className="text-xs text-slate-400 mt-1">Sube fotos de tus camisas, pantalones, zapatos o abrigos.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
