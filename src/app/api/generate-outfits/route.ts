@@ -22,8 +22,8 @@ export async function POST(req: Request) {
 
     const prompt =
       mode === 'weekly'
-        ? `Eres una estilista experta en moda femenina. Con base en este guardarropa de mujer: ${JSON.stringify(cleanWardrobe)}, arma 7 atuendos completos (uno para cada día de la semana: Lunes a Domingo) considerando estos filtros preferidos: ${JSON.stringify(filters)}. Si usas una prenda de categoría "Cuerpo completo" (vestido/enterizo), NO agregues prendas de "Superior" ni "Inferior" (solo calzado, abrigo o accesorios). Usa únicamente los IDs existentes en el guardarropa.`
-        : `Eres una estilista experta en moda femenina. Con base en este guardarropa de mujer: ${JSON.stringify(cleanWardrobe)}, arma 3 opciones distintas de atuendos completos para estas condiciones: ${JSON.stringify(filters)}. Si usas una prenda de categoría "Cuerpo completo" (vestido/enterizo), NO agregues prendas de "Superior" ni "Inferior" (solo calzado, abrigo o accesorios). Usa únicamente los IDs existentes en el guardarropa.`;
+        ? `Eres un estilista experto. Con base en este guardarropa: ${JSON.stringify(cleanWardrobe)}, arma 7 atuendos completos (uno para cada día de la semana: Lunes a Domingo) considerando estos filtros preferidos: ${JSON.stringify(filters)}. Usa únicamente los IDs existentes en el guardarropa.`
+        : `Eres un estilista experto. Con base en este guardarropa: ${JSON.stringify(cleanWardrobe)}, arma 3 opciones distintas de atuendos completos para estas condiciones: ${JSON.stringify(filters)}. Usa únicamente los IDs existentes en el guardarropa.`;
 
     const response = await ai.models.generateContent({
       model: 'gemini-3.5-flash-lite',
