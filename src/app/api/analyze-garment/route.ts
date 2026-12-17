@@ -18,17 +18,17 @@ export async function POST(req: Request) {
             mimeType: mimeType || 'image/jpeg',
           },
         },
-        'Analiza esta prenda de vestir femenina y clasifícala en español para un guardarropa virtual. Si es un vestido, mono, jumper o enterizo, usa la categoría "Cuerpo completo".',
+        'Analiza esta prenda de vestir y clasifícala en español para un guardarropa virtual.',
       ],
       config: {
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            nombre: { type: Type.STRING, description: 'Nombre corto y descriptivo (ej. Blusa de Seda Blanca o Vestido Midi Negro)' },
+            nombre: { type: Type.STRING, description: 'Nombre corto y descriptivo (ej. Camisa Oxford Blanca)' },
             categoria: {
               type: Type.STRING,
-              enum: ['Superior', 'Inferior', 'Cuerpo completo', 'Calzado', 'Abrigo', 'Accesorio'],
+              enum: ['Superior', 'Inferior', 'Calzado', 'Abrigo', 'Accesorio'],
             },
             color: { type: Type.STRING },
             climas: {
